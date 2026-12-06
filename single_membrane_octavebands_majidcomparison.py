@@ -63,8 +63,8 @@ wav_fc, wav_db = compute_third_octave_spectrum(wav_freqs, wav_amps)
 
 # --- PLOT ---
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(sim_fc, sim_db, marker='o', linewidth=1.8, label=f"Simulation")
-ax.plot(wav_fc, wav_db, marker='s', linewidth=1.8, label=f"WAV: {wav_path}")
+ax.step(sim_fc, sim_db, where='mid', linewidth=1.8, label="Simulation")
+ax.step(wav_fc, wav_db, where='mid', linewidth=1.8, label=f"WAV: {wav_path}")
 
 ax.set_xscale('log')
 ax.set_xticks([31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000])
